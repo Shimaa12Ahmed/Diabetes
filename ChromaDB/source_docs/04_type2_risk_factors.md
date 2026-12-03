@@ -11,6 +11,6 @@ Risk factors associated with type 2 diabetes include having prediabetes, having 
 
 Other risk factors include being physically active fewer than three times per week and having a history of gestational diabetes or giving birth to a baby weighing more than 9 pounds. Risk is influenced by a combination of factors; having a risk factor does not mean that a person will definitely develop diabetes.
 
-Some people develop type 2 diabetes without obvious symptoms. A healthcare professional can assess personal risk and advise whether screening is appropriate.
+Some people develop type 2 diabetes without obvious symptoms.
 
 Having one or more risk factors does not mean that a person will definitely develop type 2 diabetes. A healthcare professional can assess individual risk and recommend appropriate screening.

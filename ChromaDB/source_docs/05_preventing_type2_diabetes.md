@@ -13,4 +13,3 @@ Helpful actions include reaching and maintaining a healthy body weight, being ph
 
 People with prediabetes or other risk factors can discuss a prevention plan with a healthcare professional. Advice should be realistic and appropriate to the person's health and circumstances.
 
-Lifestyle changes can reduce the risk of developing type 2 diabetes, but they cannot guarantee prevention for every individual.
