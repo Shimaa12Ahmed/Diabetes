@@ -1,0 +1,191 @@
+Diabetes ChromaDB Vector Tool - Standalone Run
+UTC time: 2026-12-03T16:49:12.154560+00:00
+-------------------------------------------------------
+BUILD RESULT:
+{
+  "success": true,
+  "collection": "diabetes_education",
+  "database_path": "C:\\Users\\dell\\Downloads\\diabetes_chromadb_member2_fixed\\diabetes_chromadb_member2\\chroma_db",
+  "documents": 10,
+  "chunks_indexed": 11,
+  "stale_chunks_removed": 0,
+  "collection_count": 11,
+  "chunks_per_file": {
+    "01_what_is_diabetes.md": 1,
+    "02_types_of_diabetes.md": 2,
+    "03_symptoms_of_diabetes.md": 1,
+    "04_type2_risk_factors.md": 1,
+    "05_preventing_type2_diabetes.md": 1,
+    "06_diabetes_screening.md": 1,
+    "07_a1c_test.md": 1,
+    "08_blood_glucose_tests.md": 1,
+    "09_prediabetes.md": 1,
+    "10_diabetes_complications.md": 1
+  },
+  "embedding_model": "all-MiniLM-L6-v2"
+}
+
+QUERY: Does having a parent with diabetes increase type 2 diabetes risk?
+RESULT:
+{
+  "success": true,
+  "data": {
+    "query": "Does having a parent with diabetes increase type 2 diabetes risk?",
+    "count": 3,
+    "results": [
+      {
+        "id": "04_type2_risk_factors_0",
+        "text": "# Risk Factors for Type 2 Diabetes\n\nRisk factors associated with type 2 diabetes include having prediabetes, having overweight or obesity, being age 45 or older, and having a parent, brother, or sister with type 2 diabetes.\n\nOther risk factors include being physically active fewer than three times per week and having a history of gestational diabetes or giving birth to a baby weighing more than 9 pounds. Risk is influenced by a combination of factors; having a risk factor does not mean that a person will definitely develop diabetes.\n\nSome people develop type 2 diabetes without obvious symptoms. A healthcare professional can assess personal risk and advise whether screening is appropriate.\n\nRisk factors are not a diagnosis. The assistant should communicate them as factors associated with increased risk, not as proof that someone has diabetes.",
+        "source": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "title": "Risk Factors for Type 2 Diabetes",
+        "organization": "CDC",
+        "topic": "risk_factors",
+        "file_name": "04_type2_risk_factors.md",
+        "chunk_index": 0,
+        "distance": 0.2920418977737427
+      },
+      {
+        "id": "02_types_of_diabetes_0",
+        "text": "# Types of Diabetes\n\nThe three common types of diabetes are type 1, type 2, and gestational diabetes.\n\nType 1 diabetes is an autoimmune condition. The immune system attacks and destroys the pancreatic cells that make insulin. The body therefore makes little or no insulin, and people with type 1 diabetes need insulin every day to stay alive. It can occur at any age, although it is often diagnosed in children and young adults.\n\nIn type 2 diabetes, the body's cells do not respond properly to insulin (insulin resistance). Over time, the pancreas may not make enough insulin to keep blood glucose in the normal range. Type 2 is the most common type and is associated with several risk factors, including family history, overweight or obesity, and physical inactivity.\n\nGestational diabetes develops during pregnancy when blood glucose becomes higher than normal. It usually goes away after childbirth, but it increases the risk of developing type 2 diabetes later.",
+        "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+        "title": "Types of Diabetes",
+        "organization": "NIDDK",
+        "topic": "diabetes_types",
+        "file_name": "02_types_of_diabetes.md",
+        "chunk_index": 0,
+        "distance": 0.38909250497817993
+      },
+      {
+        "id": "09_prediabetes_0",
+        "text": "# Prediabetes\n\nPrediabetes means blood glucose levels are higher than normal but not high enough to meet the criteria for diabetes. It increases the risk of developing type 2 diabetes, heart disease, and stroke, but progression to type 2 diabetes is not inevitable.\n\nPrediabetes often has no clear symptoms. Blood tests such as A1C, fasting blood glucose, and the oral glucose tolerance test can identify it.\n\nHealthy lifestyle changes can help prevent or delay type 2 diabetes. These may include increased physical activity, healthy eating, and weight management when appropriate. People with a prediabetes result should discuss follow-up testing and a suitable prevention plan with a healthcare professional.\n\nAn AI assistant should explain that prediabetes is a risk state, not the same as a confirmed diagnosis of diabetes.",
+        "source": "https://www.cdc.gov/diabetes/about/about-prediabetes.html",
+        "title": "Prediabetes",
+        "organization": "CDC",
+        "topic": "prediabetes",
+        "file_name": "09_prediabetes.md",
+        "chunk_index": 0,
+        "distance": 0.4484529495239258
+      }
+    ]
+  },
+  "error": null
+}
+
+QUERY: What symptoms can be associated with diabetes?
+RESULT:
+{
+  "success": true,
+  "data": {
+    "query": "What symptoms can be associated with diabetes?",
+    "count": 3,
+    "results": [
+      {
+        "id": "03_symptoms_of_diabetes_0",
+        "text": "# Symptoms of Diabetes\n\nCommon symptoms of diabetes can include feeling very thirsty, needing to urinate more often than usual, blurred vision, feeling tired, and losing weight unintentionally.\n\nSymptoms may appear suddenly. In type 2 diabetes, symptoms can be mild and develop gradually over many years. Some people with type 2 diabetes have no noticeable symptoms, so the condition may remain undetected for a long time.\n\nHaving one or more of these symptoms does not prove that a person has diabetes. Symptoms can have other causes. Anyone concerned about symptoms should contact a healthcare professional for appropriate blood glucose testing.\n\nSevere or rapidly worsening symptoms require prompt medical assessment. This educational summary is not a diagnostic checklist.",
+        "source": "https://www.who.int/en/news-room/fact-sheets/detail/diabetes",
+        "title": "Symptoms of Diabetes",
+        "organization": "WHO",
+        "topic": "symptoms",
+        "file_name": "03_symptoms_of_diabetes.md",
+        "chunk_index": 0,
+        "distance": 0.26586979627609253
+      },
+      {
+        "id": "10_diabetes_complications_0",
+        "text": "# Diabetes and Possible Health Complications\n\nOver time, high blood glucose can damage blood vessels and nerves. Diabetes is associated with an increased risk of health problems affecting the heart, eyes, kidneys, and nerves.\n\nPossible complications include heart attack, stroke, kidney failure, vision loss, and foot problems. Nerve damage and poor blood flow can contribute to foot ulcers and, in severe cases, amputation.\n\nThe risk of complications can be reduced through appropriate diabetes management, regular medical follow-up, and timely screening for complications. The appropriate plan differs from person to person.\n\nThis information is educational and should not replace individualized medical advice. New, severe, or worsening symptoms should be assessed by a healthcare professional.",
+        "source": "https://www.who.int/en/news-room/fact-sheets/detail/diabetes",
+        "title": "Diabetes and Possible Health Complications",
+        "organization": "WHO",
+        "topic": "complications",
+        "file_name": "10_diabetes_complications.md",
+        "chunk_index": 0,
+        "distance": 0.39394307136535645
+      },
+      {
+        "id": "01_what_is_diabetes_0",
+        "text": "# What Is Diabetes?\n\nDiabetes is a condition in which blood glucose, also called blood sugar, is too high. Glucose is an important source of energy. The body obtains glucose from food and also produces it.\n\nInsulin is a hormone made by the pancreas. It helps glucose move from the bloodstream into the body's cells, where it can be used for energy. Diabetes develops when the body does not make enough insulin, makes no insulin, or cannot use insulin effectively. As a result, too much glucose remains in the blood.\n\nThe main types of diabetes are type 1, type 2, and gestational diabetes. Diabetes can cause health problems over time, including damage to the eyes, kidneys, nerves, and heart. Early diagnosis and appropriate management can help reduce the risk of complications.\n\nThis document is educational. A healthcare professional must evaluate symptoms and test results; an AI assistant cannot diagnose diabetes.",
+        "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+        "title": "What Is Diabetes?",
+        "organization": "NIDDK",
+        "topic": "diabetes_basics",
+        "file_name": "01_what_is_diabetes.md",
+        "chunk_index": 0,
+        "distance": 0.4538635015487671
+      }
+    ]
+  },
+  "error": null
+}
+
+QUERY: What does an A1C test measure?
+RESULT:
+{
+  "success": true,
+  "data": {
+    "query": "What does an A1C test measure?",
+    "count": 3,
+    "results": [
+      {
+        "id": "07_a1c_test_0",
+        "text": "# The A1C Test\n\nThe A1C test, also called HbA1c or hemoglobin A1C, is a blood test that estimates a person's average blood glucose over approximately the past three months. It measures the percentage of hemoglobin in red blood cells that has glucose attached.\n\nFor diagnosing diabetes and prediabetes in nonpregnant individuals, common A1C ranges are:\n- Normal: below 5.7%.\n- Prediabetes: 5.7% to 6.4%.\n- Diabetes: 6.5% or above.\n\nA person usually does not need to fast before an A1C test. When someone has no clear symptoms but receives a result in the diabetes or prediabetes range, repeat testing may be needed to confirm the result.\n\nA1C is not suitable for every person or every clinical situation. Certain conditions, including some forms of anemia and pregnancy-related circumstances, can affect interpretation. A healthcare professional must interpret the result and determine whether confirmation is required.",
+        "source": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "title": "The A1C Test",
+        "organization": "NIDDK",
+        "topic": "diagnostic_tests",
+        "file_name": "07_a1c_test.md",
+        "chunk_index": 0,
+        "distance": 0.3855602741241455
+      },
+      {
+        "id": "08_blood_glucose_tests_0",
+        "text": "# Blood Glucose Tests Used for Diabetes\n\nHealthcare professionals may use fasting plasma glucose (FPG), the oral glucose tolerance test (OGTT), or random plasma glucose testing, depending on the clinical situation.\n\nFor a fasting plasma glucose test, the person has no food or drink except water for at least eight hours before the blood sample. Common diagnostic thresholds for nonpregnant individuals are:\n- Normal fasting plasma glucose: 99 mg/dL or below.\n- Prediabetes: 100 to 125 mg/dL.\n- Diabetes: 126 mg/dL or above.\n\nAn oral glucose tolerance test measures blood glucose before and after the person drinks a glucose-containing liquid. A two-hour result of 140 to 199 mg/dL indicates prediabetes, while 200 mg/dL or above is in the diabetes range.\n\nA random plasma glucose test may be used when a person has classic symptoms. Diagnostic thresholds and confirmation requirements depend on the clinical context. These values are educational and must not be used by an AI assistant to diagnose a user.",
+        "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "title": "Blood Glucose Tests Used for Diabetes",
+        "organization": "NIDDK",
+        "topic": "diagnostic_tests",
+        "file_name": "08_blood_glucose_tests.md",
+        "chunk_index": 0,
+        "distance": 0.6601909399032593
+      },
+      {
+        "id": "06_diabetes_screening_0",
+        "text": "# Diabetes Testing and Screening\n\nHealthcare professionals use blood tests to diagnose diabetes and prediabetes. Anyone who has symptoms of diabetes should be tested. Some people without symptoms may also need testing because they have risk factors for type 2 diabetes. Screening can help identify diabetes earlier.\n\nNIDDK describes risk-based testing recommendations, including testing adults age 35 or older and testing people with overweight or obesity who have additional risk factors. Recommendations can vary with age, medical history, pregnancy, and the applicable clinical guideline.\n\nA person should not try to diagnose themselves using a home blood glucose meter. A meter can help monitor glucose, but it is not a substitute for laboratory testing used to establish a diagnosis.\n\nPeople should discuss their individual screening schedule with a healthcare professional. A normal result does not necessarily mean that testing will never be needed again.",
+        "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "title": "Diabetes Testing and Screening",
+        "organization": "NIDDK",
+        "topic": "screening",
+        "file_name": "06_diabetes_screening.md",
+        "chunk_index": 0,
+        "distance": 0.7048418521881104
+      }
+    ]
+  },
+  "error": null
+}
+
+ERROR-HANDLING CASES:
+  empty query: INVALID_QUERY
+  non-string query: INVALID_QUERY
+  top_k = 0: INVALID_TOP_K
+  top_k = True: INVALID_TOP_K
+  top_k = 11: INVALID_TOP_K
+  unknown topic: INVALID_TOPIC
+  bad max_distance: INVALID_MAX_DISTANCE
+
+CHECKS:
+  [PASS] DB chunk count matches source_docs
+  [PASS] relevance: 'risk_factors' retrieved  (topics returned: ['risk_factors', 'diabetes_types', 'prediabetes'])
+  [PASS] relevance: 'symptoms' retrieved  (topics returned: ['symptoms', 'complications', 'diabetes_basics'])
+  [PASS] relevance: 'diagnostic_tests' retrieved  (topics returned: ['diagnostic_tests', 'diagnostic_tests', 'screening'])
+  [PASS] topic filter returns only 'prevention'  (topics returned: ['prevention'])
+  [PASS] off-topic query returns 0 passages  (count=0 (if this fails, lower DEFAULT_MAX_DISTANCE))
+  [PASS] error handling: empty query -> INVALID_QUERY  (got INVALID_QUERY)
+  [PASS] error handling: non-string query -> INVALID_QUERY  (got INVALID_QUERY)
+  [PASS] error handling: top_k = 0 -> INVALID_TOP_K  (got INVALID_TOP_K)
+  [PASS] error handling: top_k = True -> INVALID_TOP_K  (got INVALID_TOP_K)
+  [PASS] error handling: top_k = 11 -> INVALID_TOP_K  (got INVALID_TOP_K)
+  [PASS] error handling: unknown topic -> INVALID_TOPIC  (got INVALID_TOPIC)
+  [PASS] error handling: bad max_distance -> INVALID_MAX_DISTANCE  (got INVALID_MAX_DISTANCE)
+  [PASS] result is JSON-serializable
+
+STATUS: ALL STANDALONE CHECKS PASSED
