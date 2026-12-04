@@ -1,0 +1,54 @@
+from,relation,to
+Type 1 Diabetes,HAS_SYMPTOM,Frequent Urination
+Type 1 Diabetes,HAS_SYMPTOM,Excessive Thirst
+Type 1 Diabetes,HAS_SYMPTOM,Extreme Hunger
+Type 1 Diabetes,HAS_SYMPTOM,Unexplained Weight Loss
+Type 1 Diabetes,HAS_SYMPTOM,Fatigue
+Type 1 Diabetes,HAS_SYMPTOM,Blurred Vision
+Type 2 Diabetes,HAS_SYMPTOM,Frequent Urination
+Type 2 Diabetes,HAS_SYMPTOM,Excessive Thirst
+Type 2 Diabetes,HAS_SYMPTOM,Extreme Hunger
+Type 2 Diabetes,HAS_SYMPTOM,Fatigue
+Type 2 Diabetes,HAS_SYMPTOM,Blurred Vision
+Type 2 Diabetes,HAS_SYMPTOM,Slow Healing Wounds
+Type 2 Diabetes,HAS_SYMPTOM,Tingling in Hands or Feet
+Type 2 Diabetes,HAS_SYMPTOM,Darkened Skin Patches
+Prediabetes,HAS_SYMPTOM,Darkened Skin Patches
+Gestational Diabetes,HAS_SYMPTOM,Excessive Thirst
+Gestational Diabetes,HAS_SYMPTOM,Frequent Urination
+Type 1 Diabetes,HAS_RISK_FACTOR,Family History of Diabetes
+Type 1 Diabetes,HAS_RISK_FACTOR,Young Age
+Type 2 Diabetes,HAS_RISK_FACTOR,Overweight or Obesity
+Type 2 Diabetes,HAS_RISK_FACTOR,Physical Inactivity
+Type 2 Diabetes,HAS_RISK_FACTOR,Family History of Diabetes
+Type 2 Diabetes,HAS_RISK_FACTOR,Age 35 or Older
+Type 2 Diabetes,HAS_RISK_FACTOR,High Blood Pressure
+Type 2 Diabetes,HAS_RISK_FACTOR,Unhealthy Diet
+Type 2 Diabetes,HAS_RISK_FACTOR,Smoking
+Type 2 Diabetes,HAS_RISK_FACTOR,History of Gestational Diabetes
+Type 2 Diabetes,HAS_RISK_FACTOR,Polycystic Ovary Syndrome
+Prediabetes,HAS_RISK_FACTOR,Overweight or Obesity
+Prediabetes,HAS_RISK_FACTOR,Physical Inactivity
+Prediabetes,HAS_RISK_FACTOR,Family History of Diabetes
+Prediabetes,HAS_RISK_FACTOR,Age 35 or Older
+Prediabetes,HAS_RISK_FACTOR,High Blood Pressure
+Prediabetes,HAS_RISK_FACTOR,Unhealthy Diet
+Gestational Diabetes,HAS_RISK_FACTOR,Overweight or Obesity
+Gestational Diabetes,HAS_RISK_FACTOR,Physical Inactivity
+Gestational Diabetes,HAS_RISK_FACTOR,Family History of Diabetes
+Gestational Diabetes,HAS_RISK_FACTOR,History of Gestational Diabetes
+Gestational Diabetes,HAS_RISK_FACTOR,Polycystic Ovary Syndrome
+Type 1 Diabetes,DIAGNOSED_BY,HbA1c Test
+Type 1 Diabetes,DIAGNOSED_BY,Fasting Plasma Glucose Test
+Type 1 Diabetes,DIAGNOSED_BY,Random Plasma Glucose Test
+Type 1 Diabetes,DIAGNOSED_BY,Autoantibody Test
+Type 2 Diabetes,DIAGNOSED_BY,HbA1c Test
+Type 2 Diabetes,DIAGNOSED_BY,Fasting Plasma Glucose Test
+Type 2 Diabetes,DIAGNOSED_BY,Oral Glucose Tolerance Test
+Type 2 Diabetes,DIAGNOSED_BY,Random Plasma Glucose Test
+Prediabetes,DIAGNOSED_BY,HbA1c Test
+Prediabetes,DIAGNOSED_BY,Fasting Plasma Glucose Test
+Prediabetes,DIAGNOSED_BY,Oral Glucose Tolerance Test
+Gestational Diabetes,DIAGNOSED_BY,Oral Glucose Tolerance Test
+Prediabetes,CAN_LEAD_TO,Type 2 Diabetes
+Gestational Diabetes,CAN_LEAD_TO,Type 2 Diabetes

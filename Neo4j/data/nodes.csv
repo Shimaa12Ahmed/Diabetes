@@ -1,0 +1,29 @@
+type,name,description
+Condition,Type 1 Diabetes,"The immune system attacks the cells that make insulin, so the body makes little or no insulin."
+Condition,Type 2 Diabetes,"The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+Condition,Prediabetes,"Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms."
+Condition,Gestational Diabetes,"High blood sugar that starts during pregnancy and usually goes away after birth. It often has no symptoms."
+Symptom,Frequent Urination,Needing to urinate often especially at night.
+Symptom,Excessive Thirst,Feeling very thirsty all the time.
+Symptom,Extreme Hunger,Feeling hungry even after eating.
+Symptom,Unexplained Weight Loss,Losing weight without trying.
+Symptom,Fatigue,Feeling very tired and weak.
+Symptom,Blurred Vision,Vision becomes blurry because of high blood sugar.
+Symptom,Slow Healing Wounds,Cuts and sores take a long time to heal.
+Symptom,Tingling in Hands or Feet,Numbness or tingling caused by nerve damage.
+Symptom,Darkened Skin Patches,"Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+RiskFactor,Overweight or Obesity,Extra body weight makes the body resist insulin.
+RiskFactor,Physical Inactivity,Exercising less than 3 times a week.
+RiskFactor,Family History of Diabetes,A parent or sibling has diabetes.
+RiskFactor,Age 35 or Older,The risk of type 2 diabetes increases with age.
+RiskFactor,Young Age,Type 1 diabetes often appears in children and young adults.
+RiskFactor,High Blood Pressure,Blood pressure of 130/80 or higher.
+RiskFactor,Unhealthy Diet,A diet high in sugar and processed food.
+RiskFactor,Smoking,Smoking increases insulin resistance.
+RiskFactor,History of Gestational Diabetes,Having had diabetes during a previous pregnancy.
+RiskFactor,Polycystic Ovary Syndrome,A hormone condition (PCOS) linked to insulin resistance.
+Test,HbA1c Test,"Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+Test,Fasting Plasma Glucose Test,"Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+Test,Oral Glucose Tolerance Test,"Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+Test,Random Plasma Glucose Test,Blood sugar at any time of day. 200 mg/dL or higher with symptoms suggests diabetes.
+Test,Autoantibody Test,Checks for antibodies that attack insulin cells. Helps tell type 1 from type 2.
