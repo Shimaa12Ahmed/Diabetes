@@ -1,0 +1,366 @@
+============================================================
+INPUT: 'Type 2 Diabetes'
+{
+  "status": "success",
+  "entity": "Type 2 Diabetes",
+  "type": "Condition",
+  "description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high.",
+  "relationships": [
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Frequent Urination",
+      "other_type": "Symptom",
+      "other_description": "Needing to urinate often especially at night."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Excessive Thirst",
+      "other_type": "Symptom",
+      "other_description": "Feeling very thirsty all the time."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Extreme Hunger",
+      "other_type": "Symptom",
+      "other_description": "Feeling hungry even after eating."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Fatigue",
+      "other_type": "Symptom",
+      "other_description": "Feeling very tired and weak."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Blurred Vision",
+      "other_type": "Symptom",
+      "other_description": "Vision becomes blurry because of high blood sugar."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Slow Healing Wounds",
+      "other_type": "Symptom",
+      "other_description": "Cuts and sores take a long time to heal."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Tingling in Hands or Feet",
+      "other_type": "Symptom",
+      "other_description": "Numbness or tingling caused by nerve damage."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Darkened Skin Patches",
+      "other_type": "Symptom",
+      "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Overweight or Obesity",
+      "other_type": "RiskFactor",
+      "other_description": "Extra body weight makes the body resist insulin."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Physical Inactivity",
+      "other_type": "RiskFactor",
+      "other_description": "Exercising less than 3 times a week."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Family History of Diabetes",
+      "other_type": "RiskFactor",
+      "other_description": "A parent or sibling has diabetes."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Age 35 or Older",
+      "other_type": "RiskFactor",
+      "other_description": "The risk of type 2 diabetes increases with age."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "High Blood Pressure",
+      "other_type": "RiskFactor",
+      "other_description": "Blood pressure of 130/80 or higher."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Unhealthy Diet",
+      "other_type": "RiskFactor",
+      "other_description": "A diet high in sugar and processed food."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Smoking",
+      "other_type": "RiskFactor",
+      "other_description": "Smoking increases insulin resistance."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "History of Gestational Diabetes",
+      "other_type": "RiskFactor",
+      "other_description": "Having had diabetes during a previous pregnancy."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Polycystic Ovary Syndrome",
+      "other_type": "RiskFactor",
+      "other_description": "A hormone condition (PCOS) linked to insulin resistance."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "HbA1c Test",
+      "other_type": "Test",
+      "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "Fasting Plasma Glucose Test",
+      "other_type": "Test",
+      "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "Oral Glucose Tolerance Test",
+      "other_type": "Test",
+      "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "Random Plasma Glucose Test",
+      "other_type": "Test",
+      "other_description": "Blood sugar at any time of day. 200 mg/dL or higher with symptoms suggests diabetes."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "CAN_LEAD_TO",
+      "to": "Type 2 Diabetes",
+      "other_type": "Condition",
+      "other_description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms."
+    },
+    {
+      "from": "Gestational Diabetes",
+      "relation": "CAN_LEAD_TO",
+      "to": "Type 2 Diabetes",
+      "other_type": "Condition",
+      "other_description": "High blood sugar that starts during pregnancy and usually goes away after birth. It often has no symptoms."
+    }
+  ],
+  "source": "Neo4j diabetes knowledge graph"
+}
+============================================================
+INPUT: 'excessive thirst'
+{
+  "status": "success",
+  "entity": "Excessive Thirst",
+  "type": "Symptom",
+  "description": "Feeling very thirsty all the time.",
+  "relationships": [
+    {
+      "from": "Type 1 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Excessive Thirst",
+      "other_type": "Condition",
+      "other_description": "The immune system attacks the cells that make insulin, so the body makes little or no insulin."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Excessive Thirst",
+      "other_type": "Condition",
+      "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+    },
+    {
+      "from": "Gestational Diabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Excessive Thirst",
+      "other_type": "Condition",
+      "other_description": "High blood sugar that starts during pregnancy and usually goes away after birth. It often has no symptoms."
+    }
+  ],
+  "source": "Neo4j diabetes knowledge graph"
+}
+============================================================
+INPUT: 'HbA1c Test'
+{
+  "status": "success",
+  "entity": "HbA1c Test",
+  "type": "Test",
+  "description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher.",
+  "relationships": [
+    {
+      "from": "Type 1 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "HbA1c Test",
+      "other_type": "Condition",
+      "other_description": "The immune system attacks the cells that make insulin, so the body makes little or no insulin."
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "HbA1c Test",
+      "other_type": "Condition",
+      "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "HbA1c Test",
+      "other_type": "Condition",
+      "other_description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms."
+    }
+  ],
+  "source": "Neo4j diabetes knowledge graph"
+}
+============================================================
+INPUT: 'Prediabetes'
+{
+  "status": "success",
+  "entity": "Prediabetes",
+  "type": "Condition",
+  "description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.",
+  "relationships": [
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_SYMPTOM",
+      "to": "Darkened Skin Patches",
+      "other_type": "Symptom",
+      "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Overweight or Obesity",
+      "other_type": "RiskFactor",
+      "other_description": "Extra body weight makes the body resist insulin."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Physical Inactivity",
+      "other_type": "RiskFactor",
+      "other_description": "Exercising less than 3 times a week."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Family History of Diabetes",
+      "other_type": "RiskFactor",
+      "other_description": "A parent or sibling has diabetes."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Age 35 or Older",
+      "other_type": "RiskFactor",
+      "other_description": "The risk of type 2 diabetes increases with age."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "High Blood Pressure",
+      "other_type": "RiskFactor",
+      "other_description": "Blood pressure of 130/80 or higher."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "HAS_RISK_FACTOR",
+      "to": "Unhealthy Diet",
+      "other_type": "RiskFactor",
+      "other_description": "A diet high in sugar and processed food."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "HbA1c Test",
+      "other_type": "Test",
+      "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "Fasting Plasma Glucose Test",
+      "other_type": "Test",
+      "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "DIAGNOSED_BY",
+      "to": "Oral Glucose Tolerance Test",
+      "other_type": "Test",
+      "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+    },
+    {
+      "from": "Prediabetes",
+      "relation": "CAN_LEAD_TO",
+      "to": "Type 2 Diabetes",
+      "other_type": "Condition",
+      "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+    }
+  ],
+  "source": "Neo4j diabetes knowledge graph"
+}
+============================================================
+INPUT: 'Cancer'
+{
+  "status": "error",
+  "message": "'Cancer' was not found in the graph.",
+  "available_names": [
+    "Age 35 or Older",
+    "Autoantibody Test",
+    "Blurred Vision",
+    "Darkened Skin Patches",
+    "Excessive Thirst",
+    "Extreme Hunger",
+    "Family History of Diabetes",
+    "Fasting Plasma Glucose Test",
+    "Fatigue",
+    "Frequent Urination",
+    "Gestational Diabetes",
+    "HbA1c Test",
+    "High Blood Pressure",
+    "History of Gestational Diabetes",
+    "Oral Glucose Tolerance Test",
+    "Overweight or Obesity",
+    "Physical Inactivity",
+    "Polycystic Ovary Syndrome",
+    "Prediabetes",
+    "Random Plasma Glucose Test",
+    "Slow Healing Wounds",
+    "Smoking",
+    "Tingling in Hands or Feet",
+    "Type 1 Diabetes",
+    "Type 2 Diabetes",
+    "Unexplained Weight Loss",
+    "Unhealthy Diet",
+    "Young Age"
+  ]
+}
+============================================================
+INPUT: ''
+{
+  "status": "error",
+  "message": "entity_name must be a non-empty text."
+}

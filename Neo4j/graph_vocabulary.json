@@ -1,0 +1,38 @@
+{
+  "Condition": [
+    "Type 1 Diabetes",
+    "Type 2 Diabetes",
+    "Prediabetes",
+    "Gestational Diabetes"
+  ],
+  "Symptom": [
+    "Frequent Urination",
+    "Excessive Thirst",
+    "Extreme Hunger",
+    "Unexplained Weight Loss",
+    "Fatigue",
+    "Blurred Vision",
+    "Slow Healing Wounds",
+    "Tingling in Hands or Feet",
+    "Darkened Skin Patches"
+  ],
+  "RiskFactor": [
+    "Overweight or Obesity",
+    "Physical Inactivity",
+    "Family History of Diabetes",
+    "Age 35 or Older",
+    "Young Age",
+    "High Blood Pressure",
+    "Unhealthy Diet",
+    "Smoking",
+    "History of Gestational Diabetes",
+    "Polycystic Ovary Syndrome"
+  ],
+  "Test": [
+    "HbA1c Test",
+    "Fasting Plasma Glucose Test",
+    "Oral Glucose Tolerance Test",
+    "Random Plasma Glucose Test",
+    "Autoantibody Test"
+  ]
+}
