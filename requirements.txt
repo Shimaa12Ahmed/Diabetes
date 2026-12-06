@@ -1,0 +1,23 @@
+# Agent core + LLM config 
+langgraph>=1.0
+langchain-core>=1.0
+python-dotenv>=1.0
+pydantic>=2.0
+
+# LLM providers (1 primary + 1 fallback). Defaults: Groq primary, Gemini fallback
+langchain-groq
+langchain-google-genai
+
+# ML tool (data/)
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+
+# Vector tool (ChromaDB/)
+chromadb>=0.5.0,<2.0.0
+sentence-transformers>=3.0.0
+
+# Graph tool (Neo4j/)
+neo4j
