@@ -1,23 +1,35 @@
 ============================================================
-time      : 2026-12-05T14:25:37
+time      : 2026-12-06T14:23:56
 iteration : 1
 action    : query_graph
 input     : {"entity_name": "Prediabetes"}
 output    : {"status": "success", "entity": "Prediabetes", "type": "Condition", "description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.", "relationships": [{"from": "Prediabetes", "relation": "HAS_SYMPTOM", "to": "Darkened Skin Patches", "other_type": "Symptom", "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "Overweight or Obesity", "other_type": "RiskFactor", "other_description": "Extra body weight makes the body resist insulin."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "Physical Inactivity", "other_type": "RiskFactor", "other_description": "Exercising less than 3 times a week."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "Family History of Diabetes", "other_type": "RiskFactor", "other_description": "A parent or sibling has diabetes."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "Age 35 or Older", "other_type": "RiskFactor", "other_description": "The risk of type 2 diabetes increases with age."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "High Blood Pressure", "other_type": "RiskFactor", "other_description": "Blood pressure of 130/80 or higher."}, {"from": "Prediabetes", "relation": "HAS_RISK_FACTOR", "to": "Unhealthy Diet", "other_type": "RiskFactor", "other_description": "A diet high in sugar and processed food."}, {"from": "Prediabetes", "relation": "DIAGNOSED_BY", "to": "HbA1c Test", "other_type": "Test", "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."}, {"from": "Prediabetes", "relation": "DIAGNOSED_BY", "to": "Fasting Plasma Glucose Test", "other_type": "Test", "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."}, {"from": "Prediabetes", "relation": "DIAGNOSED_BY", "to": "Oral Glucose Tolerance Test", "other_type": "Test", "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."}, {"from": "Prediabetes", "relation": "CAN_LEAD_TO", "to": "Type 2 Diabetes", "other_type": "Condition", "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."}], "source": "Neo4j diabetes knowledge graph"}
 ============================================================
-time      : 2026-12-05T14:25:37
+time      : 2026-12-06T14:23:57
 iteration : 1
 action    : predict_diabetes_risk
-input     : {"glucose": 900, "bmi": 31, "age": 45, "blood_pressure": 85}
+input     : {"pregnancies": 2, "glucose": 148, "blood_pressure": 72, "skin_thickness": 35, "insulin": 0, "bmi": 33.6, "diabetes_pedigree_function": 0.627, "age": 50}
+output    : {"status": "success", "risk_level": "High", "probability": 0.773, "predicted_class": "Positive", "inputs": {"Pregnancies": 2, "Glucose": 148.0, "BloodPressure": 72.0, "SkinThickness": 35.0, "Insulin": 0.0, "BMI": 33.6, "DiabetesPedigreeFunction": 0.627, "Age": 50}, "note": "Educational risk estimate from an ML model, not a medical diagnosis.", "source": "ML model (Balanced XGBoost)"}
+============================================================
+time      : 2026-12-06T14:24:09
+iteration : 1
+action    : search_documents
+input     : {"query": "how to prevent type 2 diabetes"}
+output    : {"status": "success", "query": "how to prevent type 2 diabetes", "count": 3, "results": [{"text": "# Preventing or Delaying Type 2 Diabetes\n\nType 2 diabetes can often be prevented or delayed through healthy lifestyle changes, although prevention is not guaranteed for every individual.\n\nHelpful actions include reaching and maintaining a healthy body weight, being physically active, eating a healthy diet, and avoiding tobacco use. The World Health Organization advises at least 150 minutes of moderate physical activity each week for adults as part of its diabetes prevention guidance.\n\nPeople with prediabetes or other risk factors can discuss a prevention plan with a healthcare professional. Advice should be realistic and appropriate to the person's health and circumstances.", "source": "https://www.who.int/en/news-room/fact-sheets/detail/diabetes", "title": "Preventing or Delaying Type 2 Diabetes", "organization": "WHO", "topic": "prevention", "distance": 0.2382124662399292}, {"text": "# Risk Factors for Type 2 Diabetes\n\nRisk factors associated with type 2 diabetes include having prediabetes, having overweight or obesity, being age 45 or older, and having a parent, brother, or sister with type 2 diabetes.\n\nOther risk factors include being physically active fewer than three times per week and having a history of gestational diabetes or giving birth to a baby weighing more than 9 pounds. Risk is influenced by a combination of factors; having a risk factor does not mean that a person will definitely develop diabetes.\n\nSome people develop type 2 diabetes without obvious symptoms.\n\nHaving one or more risk factors does not mean that a person will definitely develop type 2 diabetes. A healthcare professional can assess individual risk and recommend appropriate screening.", "source": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html", "title": "Risk Factors for Type 2 Diabetes", "organization": "CDC", "topic": "risk_factors", "distance": 0.37775349617004395}, {"text": "# Types of Diabetes\n\nThe three common types of diabetes are type 1, type 2, and gestational diabetes.\n\nType 1 diabetes is an autoimmune condition. The immune system attacks and destroys the pancreatic cells that make insulin. The body therefore makes little or no insulin, and people with type 1 diabetes need insulin every day to stay alive. It can occur at any age, although it is often diagnosed in children and young adults.\n\nIn type 2 diabetes, the body's cells do not respond properly to insulin (insulin resistance). Over time, the pancreas may not make enough insulin to keep blood glucose in the normal range. Type 2 is the most common type and is associated with several risk factors, including family history, overweight or obesity, and physical inactivity.\n\nGestational diabetes develops during pregnancy when blood glucose becomes higher than normal. It usually goes away after childbirth, but it increases the risk of developing type 2 diabetes later.", "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes", "title": "Types of Diabetes", "organization": "NIDDK", "topic": "diabetes_types", "distance": 0.3809095025062561}], "source": "ChromaDB diabetes education documents"}
+============================================================
+time      : 2026-12-06T14:24:09
+iteration : 1
+action    : predict_diabetes_risk
+input     : {"pregnancies": 2, "glucose": 900, "blood_pressure": 72, "skin_thickness": 35, "insulin": 0, "bmi": 33.6, "diabetes_pedigree_function": 0.627, "age": 50}
 output    : {"status": "error", "message": "glucose=900.0 is outside the valid range 40-500."}
 ============================================================
-time      : 2026-12-05T14:25:37
+time      : 2026-12-06T14:24:09
 iteration : 1
 action    : predict_diabetes_risk
 input     : {"glucose": 130}
-output    : {"status": "error", "message": "Invalid or missing arguments: bmi: Field required; age: Field required; blood_pressure: Field required"}
+output    : {"status": "error", "message": "Invalid or missing arguments: pregnancies: Field required; blood_pressure: Field required; skin_thickness: Field required; insulin: Field required; bmi: Field required; diabetes_pedigree_function: Field required; age: Field required"}
 ============================================================
-time      : 2026-12-05T14:25:37
+time      : 2026-12-06T14:24:09
 iteration : 1
 action    : fake_tool
 input     : {}
