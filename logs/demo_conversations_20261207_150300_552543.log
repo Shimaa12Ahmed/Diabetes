@@ -1,0 +1,6 @@
+Diabetes Risk Assessment Assistant - Genuine Demo Conversation Log
+Run Timestamp : 2026-12-07T15:03:00
+Primary Env   : PRIMARY_PROVIDER=groq (GROQ_API_KEY set=False)
+Fallback Env  : FALLBACK_PROVIDER=gemini (GOOGLE_API_KEY set=False)
+============================================================================
+BLOCKED: Could not initialize graph (RuntimeError: Primary provider 'groq' could not be initialized: GROQ_API_KEY is missing)

@@ -6,15 +6,19 @@
 import csv
 import json
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-load_dotenv()  # read NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD from the .env file
+NEO4J_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = NEO4J_DIR.parent
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(NEO4J_DIR / ".env")
 
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "password")
+NEO4J_PASSWORD = (os.getenv("NEO4J_PASSWORD") or "").strip()
 
 # Only these labels and relationship types are allowed.
 # (Neo4j does not allow labels as $parameters, so we check them ourselves.)
@@ -59,25 +63,38 @@ def save_vocabulary(nodes):
     vocabulary = {}
     for node in nodes:
         vocabulary.setdefault(node["type"], []).append(node["name"])
-    with open("graph_vocabulary.json", "w", encoding="utf-8") as f:
+    vocabulary_path = NEO4J_DIR / "graph_vocabulary.json"
+    if vocabulary_path.exists():
+        with open(vocabulary_path, encoding="utf-8") as f:
+            if json.load(f) == vocabulary:
+                print(f"Vocabulary already current: {vocabulary_path}")
+                return
+    with open(vocabulary_path, "w", encoding="utf-8") as f:
         json.dump(vocabulary, f, indent=2)
-    print("Saved graph_vocabulary.json")
+    print(f"Saved {vocabulary_path}")
 
 
 def main():
-    nodes = read_csv("data/nodes.csv")
-    relationships = read_csv("data/relationships.csv")
+    if not NEO4J_PASSWORD:
+        raise SystemExit(
+            "NEO4J_PASSWORD is not configured. Set it in the project .env file or environment."
+        )
+
+    nodes = read_csv(NEO4J_DIR / "data" / "nodes.csv")
+    relationships = read_csv(NEO4J_DIR / "data" / "relationships.csv")
 
     driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-    with driver.session() as session:
-        create_nodes(session, nodes)
-        create_relationships(session, relationships)
+    try:
+        with driver.session() as session:
+            create_nodes(session, nodes)
+            create_relationships(session, relationships)
 
-        # quick check: count what is in the database now
-        node_count = session.run("MATCH (n) RETURN count(n) AS c").single()["c"]
-        rel_count = session.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
-        print(f"Database now has {node_count} nodes and {rel_count} relationships")
-    driver.close()
+            # quick check: count what is in the database now
+            node_count = session.run("MATCH (n) RETURN count(n) AS c").single()["c"]
+            rel_count = session.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
+            print(f"Database now has {node_count} nodes and {rel_count} relationships")
+    finally:
+        driver.close()
 
     save_vocabulary(nodes)
 

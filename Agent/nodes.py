@@ -66,6 +66,22 @@ def _text(content):
     return str(content or "")
 
 
+def _llm_failure_message(exc):
+    """Give actionable, credential-safe errors without exposing SDK details."""
+    error_name = type(exc).__name__
+    if error_name in {"AuthenticationError", "PermissionDeniedError", "UnauthorizedError"}:
+        return (
+            "The language model rejected its credentials or access permissions. "
+            "Check the configured API key and model access; provider failover was not used for this error."
+        )
+    if error_name in {"BadRequestError", "NotFoundError", "UnprocessableEntityError"}:
+        return (
+            "The language model rejected the request or model configuration. "
+            "Check the configured model name and tool schema; provider failover was not used for this error."
+        )
+    return "The language model is unavailable right now. Please try again in a moment."
+
+
 # ---------------------------------------------------------------- LLM node
 def make_llm_node(llm_with_tools, system_prompt):
     def llm_node(state):
@@ -77,11 +93,13 @@ def make_llm_node(llm_with_tools, system_prompt):
         try:
             response = llm_with_tools.invoke([SystemMessage(content=system_prompt + note)] + state["messages"])
         except Exception as e:  # primary AND fallback failed -> do not crash
-            text = (f"Sorry, the language model is not available right now "
-                    f"({type(e).__name__}). Please try again in a moment.")
-            log_iteration(iteration, "final_answer", reasoning=f"LLM error: {e}", tool_output=text)
+            text = _llm_failure_message(e)
+            # Do not persist SDK exception text: providers may include request details.
+            log_iteration(iteration, "final_answer", reasoning=f"LLM error type: {type(e).__name__}", tool_output=text)
             return {"messages": [AIMessage(content=text)], "iteration": iteration,
                     "action": "final_answer", "final_answer": text}
+
+        provider = (getattr(response, "response_metadata", {}) or {}).get("diabetes_provider")
 
         if getattr(response, "tool_calls", None):
             names = ", ".join(c["name"] for c in response.tool_calls)
@@ -93,8 +111,8 @@ def make_llm_node(llm_with_tools, system_prompt):
             action, text = "ask_user", text[len(ASK_TAG):].strip()
         else:
             action = "final_answer"
-        log_iteration(iteration, action, tool_output=text)
-        return {"messages": [AIMessage(content=text)], "iteration": iteration,
+        log_iteration(iteration, action, reasoning=f"provider={provider or 'unknown'}", tool_output=text)
+        return {"messages": [AIMessage(content=text, response_metadata=getattr(response, "response_metadata", {}) or {})], "iteration": iteration,
                 "action": action, "final_answer": text}
     return llm_node
 
@@ -143,6 +161,7 @@ def _fallback_summary(state):
 def make_limit_final_node(plain_llm, system_prompt):
     def limit_final_node(state):
         iteration = state.get("iteration", 0)
+        response_metadata = {}
         instruction = (system_prompt + f"\n\nThe limit of {state.get('max_iterations', MAX_ITERATIONS)} iterations is used up. "
                        "Do NOT call any tool. Write the FINAL answer with two parts:\n"
                        "1) What I found - only facts from the tool results below, with their sources.\n"
@@ -151,13 +170,15 @@ def make_limit_final_node(plain_llm, system_prompt):
                        + json.dumps(state.get("tool_results", []), ensure_ascii=False)[:12000])
         try:
             response = plain_llm.invoke([SystemMessage(content=instruction)] + state["messages"])
+            response_metadata = getattr(response, "response_metadata", {}) or {}
             text = _text(response.content).strip()
             if getattr(response, "tool_calls", None) or not text:
                 raise ValueError("no usable text")
         except Exception:
             text = _fallback_summary(state)
         log_iteration(iteration, "final_answer (iteration limit reached)", tool_output=text)
-        return {"messages": [AIMessage(content=text)], "action": "limit_reached", "final_answer": text}
+        return {"messages": [AIMessage(content=text, response_metadata=response_metadata)],
+                "action": "limit_reached", "final_answer": text}
     return limit_final_node
 
 

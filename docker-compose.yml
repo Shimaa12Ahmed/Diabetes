@@ -1,0 +1,26 @@
+name: diabetes-agentic-ai
+
+services:
+  neo4j:
+    image: neo4j:5.26.33-community
+    container_name: diabetes-neo4j
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Run python scripts/configure_env.py first}"
+    volumes:
+      - diabetes_neo4j_data:/data
+      - diabetes_neo4j_logs:/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  diabetes_neo4j_data:
+    name: diabetes_neo4j_data
+  diabetes_neo4j_logs:
+    name: diabetes_neo4j_logs

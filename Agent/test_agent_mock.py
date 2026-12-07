@@ -64,8 +64,10 @@ class ScriptedLLM:
     def invoke(self, messages):          # plain (no tools) use, e.g. the limit_final node
         return self._invoke(messages)
 
-    def with_fallbacks(self, others):
-        return RunnableLambda(self._invoke).with_fallbacks([RunnableLambda(o._invoke) for o in others])
+    def with_fallbacks(self, others, **kwargs):
+        return RunnableLambda(self._invoke).with_fallbacks(
+            [RunnableLambda(o._invoke) for o in others], **kwargs
+        )
 
     def _invoke(self, _messages):
         self.calls += 1
@@ -151,16 +153,18 @@ show("5b) Limit reached + LLM failure -> summary from tool results", r)
 check(r["action"] == "limit_reached" and "Still unresolved" in r["answer"], "final answer built without the LLM")
 
 # 6) primary LLM fails -> fallback LLM answers
-primary = ScriptedLLM([RuntimeError("429 rate limit")], "primary")
+primary = ScriptedLLM([ConnectionError("simulated provider connection failure")], "primary")
 fallback = ScriptedLLM([AIMessage(content="Answer from the FALLBACK model.")], "fallback")
 r = run_agent("hi", graph=build_graph(primary, fallback))
 show("6) Primary LLM down -> fallback LLM", r)
 check(primary.calls == 1 and fallback.calls == 1 and "FALLBACK" in r["answer"], "fallback used")
 
-# 7) both LLMs fail -> graceful message, no crash
-r = run_agent("hi", graph=build_graph(ScriptedLLM([RuntimeError("a")]), ScriptedLLM([RuntimeError("b")])))
+# 7) transient primary failure triggers fallback; both providers fail -> graceful message
+primary = ScriptedLLM([ConnectionError("simulated primary outage")], "primary")
+fallback = ScriptedLLM([ConnectionError("simulated fallback outage")], "fallback")
+r = run_agent("hi", graph=build_graph(primary, fallback))
 show("7) Both LLMs down -> graceful message", r)
-check("not available" in r["answer"], "no crash")
+check(primary.calls == 1 and fallback.calls == 1 and "unavailable" in r["answer"], "fallback attempted; no crash")
 
 # 8) invalid user input
 r = run_agent("   ", graph=build_graph(ScriptedLLM([])))

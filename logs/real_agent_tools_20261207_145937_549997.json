@@ -1,0 +1,698 @@
+{
+  "run_timestamp": "2026-12-07T15:00:02",
+  "execution_kind": "real LangGraph compiled agent + real ML/ChromaDB/Neo4j tools; scripted LLM, no live provider",
+  "database": "persistent local Neo4j Docker Compose service; seeded this run (28 nodes, 53 relationships)",
+  "results": [
+    {
+      "scenario": "ML classification",
+      "status": "PASS",
+      "llm_mode": "scripted test model; not a live provider",
+      "action": "final_answer",
+      "iterations": 2,
+      "max_iterations": 5,
+      "providers": [],
+      "tool_results": [
+        {
+          "iteration": 1,
+          "tool": "predict_diabetes_risk",
+          "input": {
+            "pregnancies": 2,
+            "glucose": 148,
+            "blood_pressure": 72,
+            "skin_thickness": 35,
+            "insulin": 0,
+            "bmi": 33.6,
+            "diabetes_pedigree_function": 0.627,
+            "age": 50
+          },
+          "result": {
+            "status": "success",
+            "risk_level": "High",
+            "probability": 0.773,
+            "predicted_class": "Positive",
+            "inputs": {
+              "Pregnancies": 2,
+              "Glucose": 148.0,
+              "BloodPressure": 72.0,
+              "SkinThickness": 35.0,
+              "Insulin": 0.0,
+              "BMI": 33.6,
+              "DiabetesPedigreeFunction": 0.627,
+              "Age": 50
+            },
+            "note": "Educational risk estimate from an ML model, not a medical diagnosis.",
+            "source": "ML model (Balanced XGBoost)"
+          }
+        }
+      ],
+      "final_response": "Scripted test model received the real tool result: {\"status\": \"success\", \"risk_level\": \"High\", \"probability\": 0.773, \"predicted_class\": \"Positive\", \"inputs\": {\"Pregnancies\": 2, \"Glucose\": 148.0, \"BloodPressure\": 72.0, \"SkinThickness\": 35.0, \"Insulin\": 0.0, \"BMI\": 33.6, \"DiabetesPedigreeFunction\": 0.627, \"Age\": 50}, \"note\": \"Educational risk estimate from an ML model, not a medical diagnosis.\", \"source\": \"ML model (Balanced XGBoost)\"}"
+    },
+    {
+      "scenario": "ChromaDB retrieval",
+      "status": "PASS",
+      "llm_mode": "scripted test model; not a live provider",
+      "action": "final_answer",
+      "iterations": 2,
+      "max_iterations": 5,
+      "providers": [],
+      "tool_results": [
+        {
+          "iteration": 1,
+          "tool": "search_documents",
+          "input": {
+            "query": "What does an A1C test measure and what are standard ranges?",
+            "top_k": 2,
+            "topic": "diagnostic_tests"
+          },
+          "result": {
+            "status": "success",
+            "query": "What does an A1C test measure and what are standard ranges?",
+            "count": 2,
+            "results": [
+              {
+                "text": "# The A1C Test\n\nThe A1C test, also called HbA1c or hemoglobin A1C, is a blood test that estimates a person's average blood glucose over approximately the past three months. It measures the percentage of hemoglobin in red blood cells that has glucose attached.\n\nFor diagnosing diabetes and prediabetes in nonpregnant individuals, common A1C ranges are:\n- Normal: below 5.7%.\n- Prediabetes: 5.7% to 6.4%.\n- Diabetes: 6.5% or above.\n\nA person usually does not need to fast before an A1C test. When someone has no clear symptoms but receives a result in the diabetes or prediabetes range, repeat testing may be needed to confirm the result.\n\nA1C is not suitable for every person or every clinical situation. Certain conditions, including some forms of anemia and pregnancy-related circumstances, can affect interpretation. A healthcare professional must interpret the result and determine whether confirmation is required.",
+                "source": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+                "title": "The A1C Test",
+                "organization": "NIDDK",
+                "topic": "diagnostic_tests",
+                "distance": 0.3858760595321655
+              },
+              {
+                "text": "# Blood Glucose Tests Used for Diabetes\n\nHealthcare professionals may use fasting plasma glucose (FPG), the oral glucose tolerance test (OGTT), or random plasma glucose testing, depending on the clinical situation.\n\nFor a fasting plasma glucose test, the person has no food or drink except water for at least eight hours before the blood sample. Common diagnostic thresholds for nonpregnant individuals are:\n- Normal fasting plasma glucose: 99 mg/dL or below.\n- Prediabetes: 100 to 125 mg/dL.\n- Diabetes: 126 mg/dL or above.\n\nAn oral glucose tolerance test measures blood glucose before and after the person drinks a glucose-containing liquid. A two-hour result of 140 to 199 mg/dL indicates prediabetes, while 200 mg/dL or above is in the diabetes range.\n\nThese values are provided for educational purposes. A healthcare professional should interpret test results in the context of the individual's health and determine whether further testing is needed.",
+                "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+                "title": "Blood Glucose Tests Used for Diabetes",
+                "organization": "NIDDK",
+                "topic": "diagnostic_tests",
+                "distance": 0.6330145597457886
+              }
+            ],
+            "source": "ChromaDB diabetes education documents"
+          }
+        }
+      ],
+      "final_response": "Scripted test model received the real tool result: {\"status\": \"success\", \"query\": \"What does an A1C test measure and what are standard ranges?\", \"count\": 2, \"results\": [{\"text\": \"# The A1C Test\\n\\nThe A1C test, also called HbA1c or hemoglobin A1C, is a blood test that estimates a person's average blood glucose over approximately the past three months. It measures the percentage of hemoglobin in red blood cells that has glucose attached.\\n\\nFor diagnosing diabetes and prediabetes in nonpregnant individuals, common A1C ranges are:\\n- Normal: below 5.7%.\\n- Prediabetes: 5.7% to 6.4%.\\n- Diabetes: 6.5% or above.\\n\\nA person usually does not need to fast before an A1C test. When someone has no clear symptoms but receives a result in the diabetes or prediabetes range, repeat testing may be needed to confirm the result.\\n\\nA1C is not suitable for every person or every clinical situation. Certain conditions, including some forms of anemia and pregnancy-related circumstances, can affect interpretation. A healthcare professional must interpret the result and determine whether confirmation is required.\", \"source\": \"https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/\", \"title\": \"The A1C Test\", \"organization\": \"NIDDK\", \"topic\": \"diagnostic_tests\", \"distance\": 0.3858760595321655}, {\"text\": \"# Blood Glucose Tests Used for Diabetes\\n\\nHealthcare professionals may use fasting plasma glucose (FPG), the oral glucose tolerance test (OGTT), or random plasma glucose testing, depending on the clinical situation.\\n\\nFor a fasting plasma glucose test, the person has no food or drink except water for at least eight hours before the blood sample. Common diagnostic thresholds for nonpregnant individuals are:\\n- Normal fasting plasma glucose: 99 mg/dL or below.\\n- Prediabetes: 100 to 125 mg/dL.\\n- Diabetes: 126 mg/dL or above.\\n\\nAn oral glucose tolerance test measures blood glucose before and after the person drinks a glucose-containing liquid. A two-hour result of 140 to 199 mg/dL indicates prediabetes, while 200 mg/dL or above is in the diabetes range.\\n\\nThese values are provided for educational purposes. A healthcare professional should interpret test results in the context of the individual's health and determine whether further testing is needed.\", \"source\": \"https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis\", \"title\": \"Blood Glucose Tests Used for Diabetes\", \"organization\": \"NIDDK\", \"topic\": \"diagnostic_tests\", \"distance\": 0.6330145597457886}], \"source\": \"ChromaDB diabetes education documents\"}"
+    },
+    {
+      "scenario": "Neo4j graph",
+      "status": "PASS",
+      "llm_mode": "scripted test model; not a live provider",
+      "action": "final_answer",
+      "iterations": 2,
+      "max_iterations": 5,
+      "providers": [],
+      "tool_results": [
+        {
+          "iteration": 1,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "Prediabetes"
+          },
+          "result": {
+            "status": "success",
+            "entity": "Prediabetes",
+            "type": "Condition",
+            "description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.",
+            "relationships": [
+              {
+                "from": "Prediabetes",
+                "relation": "CAN_LEAD_TO",
+                "to": "Type 2 Diabetes",
+                "other_type": "Condition",
+                "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Oral Glucose Tolerance Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Fasting Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Test",
+                "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Unhealthy Diet",
+                "other_type": "RiskFactor",
+                "other_description": "A diet high in sugar and processed food."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "High Blood Pressure",
+                "other_type": "RiskFactor",
+                "other_description": "Blood pressure of 130/80 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Age 35 or Older",
+                "other_type": "RiskFactor",
+                "other_description": "The risk of type 2 diabetes increases with age."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Family History of Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "A parent or sibling has diabetes."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Physical Inactivity",
+                "other_type": "RiskFactor",
+                "other_description": "Exercising less than 3 times a week."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Overweight or Obesity",
+                "other_type": "RiskFactor",
+                "other_description": "Extra body weight makes the body resist insulin."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Darkened Skin Patches",
+                "other_type": "Symptom",
+                "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        }
+      ],
+      "final_response": "Scripted test model received the real tool result: {\"status\": \"success\", \"entity\": \"Prediabetes\", \"type\": \"Condition\", \"description\": \"Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.\", \"relationships\": [{\"from\": \"Prediabetes\", \"relation\": \"CAN_LEAD_TO\", \"to\": \"Type 2 Diabetes\", \"other_type\": \"Condition\", \"other_description\": \"The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high.\"}, {\"from\": \"Prediabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"Oral Glucose Tolerance Test\", \"other_type\": \"Test\", \"other_description\": \"Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher.\"}, {\"from\": \"Prediabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"Fasting Plasma Glucose Test\", \"other_type\": \"Test\", \"other_description\": \"Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher.\"}, {\"from\": \"Prediabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"HbA1c Test\", \"other_type\": \"Test\", \"other_description\": \"Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"Unhealthy Diet\", \"other_type\": \"RiskFactor\", \"other_description\": \"A diet high in sugar and processed food.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"High Blood Pressure\", \"other_type\": \"RiskFactor\", \"other_description\": \"Blood pressure of 130/80 or higher.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"Age 35 or Older\", \"other_type\": \"RiskFactor\", \"other_description\": \"The risk of type 2 diabetes increases with age.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"Family History of Diabetes\", \"other_type\": \"RiskFactor\", \"other_description\": \"A parent or sibling has diabetes.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"Physical Inactivity\", \"other_type\": \"RiskFactor\", \"other_description\": \"Exercising less than 3 times a week.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_RISK_FACTOR\", \"to\": \"Overweight or Obesity\", \"other_type\": \"RiskFactor\", \"other_description\": \"Extra body weight makes the body resist insulin.\"}, {\"from\": \"Prediabetes\", \"relation\": \"HAS_SYMPTOM\", \"to\": \"Darkened Skin Patches\", \"other_type\": \"Symptom\", \"other_description\": \"Dark, velvety skin on the neck or armpits, a sign of insulin resistance.\"}], \"source\": \"Neo4j diabetes knowledge graph\"}"
+    },
+    {
+      "scenario": "iteration limit boundary",
+      "status": "PASS",
+      "llm_mode": "scripted test model; real Neo4j query_graph calls",
+      "action": "limit_reached",
+      "iterations": 5,
+      "max_iterations": 5,
+      "tool_results": [
+        {
+          "iteration": 1,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "Prediabetes"
+          },
+          "result": {
+            "status": "success",
+            "entity": "Prediabetes",
+            "type": "Condition",
+            "description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.",
+            "relationships": [
+              {
+                "from": "Prediabetes",
+                "relation": "CAN_LEAD_TO",
+                "to": "Type 2 Diabetes",
+                "other_type": "Condition",
+                "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Oral Glucose Tolerance Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Fasting Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Test",
+                "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Unhealthy Diet",
+                "other_type": "RiskFactor",
+                "other_description": "A diet high in sugar and processed food."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "High Blood Pressure",
+                "other_type": "RiskFactor",
+                "other_description": "Blood pressure of 130/80 or higher."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Age 35 or Older",
+                "other_type": "RiskFactor",
+                "other_description": "The risk of type 2 diabetes increases with age."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Family History of Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "A parent or sibling has diabetes."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Physical Inactivity",
+                "other_type": "RiskFactor",
+                "other_description": "Exercising less than 3 times a week."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Overweight or Obesity",
+                "other_type": "RiskFactor",
+                "other_description": "Extra body weight makes the body resist insulin."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Darkened Skin Patches",
+                "other_type": "Symptom",
+                "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        },
+        {
+          "iteration": 2,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "Type 2 Diabetes"
+          },
+          "result": {
+            "status": "success",
+            "entity": "Type 2 Diabetes",
+            "type": "Condition",
+            "description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high.",
+            "relationships": [
+              {
+                "from": "Gestational Diabetes",
+                "relation": "CAN_LEAD_TO",
+                "to": "Type 2 Diabetes",
+                "other_type": "Condition",
+                "other_description": "High blood sugar that starts during pregnancy and usually goes away after birth. It often has no symptoms."
+              },
+              {
+                "from": "Prediabetes",
+                "relation": "CAN_LEAD_TO",
+                "to": "Type 2 Diabetes",
+                "other_type": "Condition",
+                "other_description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Random Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar at any time of day. 200 mg/dL or higher with symptoms suggests diabetes."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Oral Glucose Tolerance Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Fasting Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Test",
+                "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Polycystic Ovary Syndrome",
+                "other_type": "RiskFactor",
+                "other_description": "A hormone condition (PCOS) linked to insulin resistance."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "History of Gestational Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "Having had diabetes during a previous pregnancy."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Smoking",
+                "other_type": "RiskFactor",
+                "other_description": "Smoking increases insulin resistance."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Unhealthy Diet",
+                "other_type": "RiskFactor",
+                "other_description": "A diet high in sugar and processed food."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "High Blood Pressure",
+                "other_type": "RiskFactor",
+                "other_description": "Blood pressure of 130/80 or higher."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Age 35 or Older",
+                "other_type": "RiskFactor",
+                "other_description": "The risk of type 2 diabetes increases with age."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Family History of Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "A parent or sibling has diabetes."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Physical Inactivity",
+                "other_type": "RiskFactor",
+                "other_description": "Exercising less than 3 times a week."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Overweight or Obesity",
+                "other_type": "RiskFactor",
+                "other_description": "Extra body weight makes the body resist insulin."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Darkened Skin Patches",
+                "other_type": "Symptom",
+                "other_description": "Dark, velvety skin on the neck or armpits, a sign of insulin resistance."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Tingling in Hands or Feet",
+                "other_type": "Symptom",
+                "other_description": "Numbness or tingling caused by nerve damage."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Slow Healing Wounds",
+                "other_type": "Symptom",
+                "other_description": "Cuts and sores take a long time to heal."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Blurred Vision",
+                "other_type": "Symptom",
+                "other_description": "Vision becomes blurry because of high blood sugar."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Fatigue",
+                "other_type": "Symptom",
+                "other_description": "Feeling very tired and weak."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Extreme Hunger",
+                "other_type": "Symptom",
+                "other_description": "Feeling hungry even after eating."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Excessive Thirst",
+                "other_type": "Symptom",
+                "other_description": "Feeling very thirsty all the time."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Frequent Urination",
+                "other_type": "Symptom",
+                "other_description": "Needing to urinate often especially at night."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        },
+        {
+          "iteration": 3,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "Gestational Diabetes"
+          },
+          "result": {
+            "status": "success",
+            "entity": "Gestational Diabetes",
+            "type": "Condition",
+            "description": "High blood sugar that starts during pregnancy and usually goes away after birth. It often has no symptoms.",
+            "relationships": [
+              {
+                "from": "Gestational Diabetes",
+                "relation": "CAN_LEAD_TO",
+                "to": "Type 2 Diabetes",
+                "other_type": "Condition",
+                "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Oral Glucose Tolerance Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar 2 hours after a sugary drink. Normal: below 140 mg/dL. Prediabetes: 140-199. Diabetes: 200 or higher."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Polycystic Ovary Syndrome",
+                "other_type": "RiskFactor",
+                "other_description": "A hormone condition (PCOS) linked to insulin resistance."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "History of Gestational Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "Having had diabetes during a previous pregnancy."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Family History of Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "A parent or sibling has diabetes."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Physical Inactivity",
+                "other_type": "RiskFactor",
+                "other_description": "Exercising less than 3 times a week."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Overweight or Obesity",
+                "other_type": "RiskFactor",
+                "other_description": "Extra body weight makes the body resist insulin."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Frequent Urination",
+                "other_type": "Symptom",
+                "other_description": "Needing to urinate often especially at night."
+              },
+              {
+                "from": "Gestational Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Excessive Thirst",
+                "other_type": "Symptom",
+                "other_description": "Feeling very thirsty all the time."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        },
+        {
+          "iteration": 4,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "Type 1 Diabetes"
+          },
+          "result": {
+            "status": "success",
+            "entity": "Type 1 Diabetes",
+            "type": "Condition",
+            "description": "The immune system attacks the cells that make insulin, so the body makes little or no insulin.",
+            "relationships": [
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Autoantibody Test",
+                "other_type": "Test",
+                "other_description": "Checks for antibodies that attack insulin cells. Helps tell type 1 from type 2."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Random Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar at any time of day. 200 mg/dL or higher with symptoms suggests diabetes."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "Fasting Plasma Glucose Test",
+                "other_type": "Test",
+                "other_description": "Blood sugar after 8 hours without food. Normal: below 100 mg/dL. Prediabetes: 100-125. Diabetes: 126 or higher."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Test",
+                "other_description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Young Age",
+                "other_type": "RiskFactor",
+                "other_description": "Type 1 diabetes often appears in children and young adults."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_RISK_FACTOR",
+                "to": "Family History of Diabetes",
+                "other_type": "RiskFactor",
+                "other_description": "A parent or sibling has diabetes."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Blurred Vision",
+                "other_type": "Symptom",
+                "other_description": "Vision becomes blurry because of high blood sugar."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Fatigue",
+                "other_type": "Symptom",
+                "other_description": "Feeling very tired and weak."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Unexplained Weight Loss",
+                "other_type": "Symptom",
+                "other_description": "Losing weight without trying."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Extreme Hunger",
+                "other_type": "Symptom",
+                "other_description": "Feeling hungry even after eating."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Excessive Thirst",
+                "other_type": "Symptom",
+                "other_description": "Feeling very thirsty all the time."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "HAS_SYMPTOM",
+                "to": "Frequent Urination",
+                "other_type": "Symptom",
+                "other_description": "Needing to urinate often especially at night."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        },
+        {
+          "iteration": 5,
+          "tool": "query_graph",
+          "input": {
+            "entity_name": "HbA1c Test"
+          },
+          "result": {
+            "status": "success",
+            "entity": "HbA1c Test",
+            "type": "Test",
+            "description": "Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher.",
+            "relationships": [
+              {
+                "from": "Prediabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Condition",
+                "other_description": "Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms."
+              },
+              {
+                "from": "Type 2 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Condition",
+                "other_description": "The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high."
+              },
+              {
+                "from": "Type 1 Diabetes",
+                "relation": "DIAGNOSED_BY",
+                "to": "HbA1c Test",
+                "other_type": "Condition",
+                "other_description": "The immune system attacks the cells that make insulin, so the body makes little or no insulin."
+              }
+            ],
+            "source": "Neo4j diabetes knowledge graph"
+          }
+        }
+      ],
+      "final_response": "Scripted test model summarized the real tool results after the iteration limit: {\"status\": \"success\", \"entity\": \"HbA1c Test\", \"type\": \"Test\", \"description\": \"Average blood sugar over the last 2-3 months. Normal: below 5.7%. Prediabetes: 5.7-6.4%. Diabetes: 6.5% or higher.\", \"relationships\": [{\"from\": \"Prediabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"HbA1c Test\", \"other_type\": \"Condition\", \"other_description\": \"Blood sugar is higher than normal but not high enough to be diabetes. It often has no symptoms.\"}, {\"from\": \"Type 2 Diabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"HbA1c Test\", \"other_type\": \"Condition\", \"other_description\": \"The most common type. The body does not use insulin well (insulin resistance), so blood sugar stays high.\"}, {\"from\": \"Type 1 Diabetes\", \"relation\": \"DIAGNOSED_BY\", \"to\": \"HbA1c Test\", \"other_type\": \"Condition\", \"other_description\": \"The immune system attacks the cells that make insulin, so the body makes little or no insulin.\"}], \"source\": \"Neo4j diabetes knowledge graph\"}"
+    }
+  ]
+}

@@ -4,15 +4,19 @@
 
 import json
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-load_dotenv()
+NEO4J_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = NEO4J_DIR.parent
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(NEO4J_DIR / ".env")
 
 NEO4J_URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 NEO4J_USER = os.getenv("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "password")
+NEO4J_PASSWORD = (os.getenv("NEO4J_PASSWORD") or "").strip()
 
 # 1) find the entity (not case sensitive)
 FIND_ENTITY_QUERY = """
@@ -46,6 +50,13 @@ def query_graph(entity_name):
 
     entity_name = entity_name.strip()
 
+    if not NEO4J_PASSWORD:
+        return {
+            "status": "error",
+            "message": "NEO4J_PASSWORD is not configured in the environment or project .env file.",
+        }
+
+    driver = None
     try:
         driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
         with driver.session() as session:
@@ -54,7 +65,6 @@ def query_graph(entity_name):
             # entity not in the graph -> tell the agent which names exist
             if entity is None:
                 names = [row["name"] for row in session.run(ALL_NAMES_QUERY)]
-                driver.close()
                 return {
                     "status": "error",
                     "message": f"'{entity_name}' was not found in the graph.",
@@ -70,8 +80,6 @@ def query_graph(entity_name):
                     "other_type": row["other_type"],
                     "other_description": row["other_description"],
                 })
-        driver.close()
-
         return {
             "status": "success",
             "entity": entity["name"],
@@ -82,8 +90,17 @@ def query_graph(entity_name):
         }
 
     except Exception as e:
-        # e.g. Neo4j is not running or the password is wrong
-        return {"status": "error", "message": f"Graph database error: {e}"}
+        # Keep credentials and SDK request details out of tool results and logs.
+        return {
+            "status": "error",
+            "message": (
+                f"Graph database error ({type(e).__name__}). Verify Neo4j is running "
+                "and NEO4J_URI, NEO4J_USER, and NEO4J_PASSWORD are correct."
+            ),
+        }
+    finally:
+        if driver is not None:
+            driver.close()
 
 
 # Run this file directly to test the tool on its own:

@@ -1,0 +1,30 @@
+flowchart TD
+    User([User]) --> CLI["CLI interface (main.py)"]
+    Config["Environment and prompt configuration"] -.-> Agent
+    CLI --> Agent
+
+    subgraph Agent["LangGraph agent (maximum 5 iterations per turn)"]
+        Start([START]) --> LLMNode["LLM decision node"]
+        LLMNode --> Primary["Primary: Groq"]
+        Primary -. "transient service failure only" .-> Fallback["Fallback: Gemini"]
+        Primary --> Route{"Tool calls?"}
+        Fallback --> Route
+        Route -->|"No: answer or ask user"| Final["Final response"]
+        Route -->|"Yes"| ToolNode["LangGraph tools node"]
+        ToolNode -->|"iteration < 5"| LLMNode
+        ToolNode -->|"iteration = 5"| Limit["Limit final node"]
+        Limit --> Final
+    end
+
+    ToolNode --> ToolLayer["Tool_Layer wrappers and executor"]
+    ToolLayer --> ML["ML classifier (XGBoost)"]
+    ToolLayer --> Chroma["ChromaDB retrieval tool"]
+    ToolLayer --> GraphTool["Neo4j graph tool"]
+    GraphTool --> Bolt["Bolt: localhost:7687"]
+    Bolt --> Neo4j["Neo4j 5.26 Compose container"]
+    Neo4j --> Data[("Persistent diabetes_neo4j_data volume")]
+    Neo4j --> DbLogs[("Persistent diabetes_neo4j_logs volume")]
+    ML --> ToolNode
+    Chroma --> ToolNode
+    GraphTool --> ToolNode
+    Final --> CLI
