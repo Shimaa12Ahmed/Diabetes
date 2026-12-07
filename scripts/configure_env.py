@@ -140,13 +140,9 @@ def _write_env(lines: list[str]) -> None:
     temporary_path: Path | None = None
     fd: int | None = None
     try:
-        # Repair the ACL on an existing file first. The previous (R,W) ACL did
-        # not necessarily include DELETE, which Windows needs for os.replace().
         if os.name == "nt" and ENV_PATH.exists():
             stage = "updating permissions on the existing .env file"
             if not _secure_acl(ENV_PATH):
-                # Do not fail solely because ACL tightening is unavailable; the
-                # actual replace below will provide the definitive permission check.
                 pass
 
         stage = "creating temporary file"
@@ -157,7 +153,7 @@ def _write_env(lines: list[str]) -> None:
 
         stage = "writing temporary file"
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            fd = None  # fdopen now owns and closes the descriptor.
+            fd = None
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
@@ -188,8 +184,6 @@ def _write_env(lines: list[str]) -> None:
             try:
                 temporary_path.unlink()
             except OSError:
-                # Preserve the primary error; the temporary file contains the
-                # same local configuration data and is not printed or logged.
                 pass
 
 
@@ -227,7 +221,6 @@ def configure(non_interactive: bool = False) -> int:
             neo4j_password = secrets.token_hex(32)
             password_generated = True
         else:
-            # Existing or unknown storage must keep its existing credentials.
             neo4j_password = _prompt_secret(
                 "Existing Neo4j password (NEO4J_PASSWORD)", non_interactive
             )
@@ -236,8 +229,6 @@ def configure(non_interactive: bool = False) -> int:
     try:
         _write_env(lines)
     except OSError as exc:
-        # This diagnostic contains only the failed operation and OS error
-        # metadata; it never includes the .env contents or entered secrets.
         print(f"Could not safely write the root .env file: {exc}")
         print("No credential values were displayed. Check the .env file lock and Windows Security permissions.")
         return 1

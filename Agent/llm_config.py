@@ -161,7 +161,6 @@ def get_llms(temperature: float | None = None) -> tuple[Any, Any | None]:
     if primary is not None:
         return primary, fallback
 
-    # The primary can be None only when the user explicitly disabled it.
     if primary_provider in {"", "none", "off", "disabled"} and fallback is not None:
         return fallback, None
 

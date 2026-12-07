@@ -12,7 +12,7 @@ AGENT_DIR = PROJECT_ROOT / "Agent"
 if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
-from graph import get_default_graph, run_agent  # noqa: E402
+from graph import get_default_graph, run_agent
 
 
 DISCLAIMER = (

@@ -21,7 +21,7 @@ AGENT_DIR = PROJECT_ROOT / "Agent"
 sys.path.insert(0, str(AGENT_DIR))
 load_dotenv(PROJECT_ROOT / ".env")
 
-import llm_config  # noqa: E402
+import llm_config
 
 
 @tool

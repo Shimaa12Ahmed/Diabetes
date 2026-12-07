@@ -19,8 +19,8 @@ for path in (str(PROJECT_ROOT), str(AGENT_DIR), str(TOOL_LAYER_DIR)):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-import iteration_logger  # noqa: E402
-from graph import get_default_graph, run_agent  # noqa: E402
+import iteration_logger
+from graph import get_default_graph, run_agent
 
 LOG_DIR = PROJECT_ROOT / "logs"
 
@@ -113,7 +113,6 @@ def main() -> int:
         print(f"Saved preflight result to {convo_log_path}")
         return 1
 
-    # Each completed run receives separate files; historical results stay intact.
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     iteration_logger.LOG_DIR = str(LOG_DIR)
     iteration_logger.LOG_FILE = str(iter_log_path)
