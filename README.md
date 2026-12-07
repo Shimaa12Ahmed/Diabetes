@@ -8,7 +8,7 @@ An educational Agentic AI application built with **LangGraph** that dynamically 
 
 ## System Architecture
 
-The editable [full system diagram](architecture_diagram.mmd) covers the CLI, environment configuration, Groq and Gemini, the LangGraph agent, the tool wrappers, all three data tools, and the persistent Neo4j Compose service.
+The [full system architecture diagram](architecture_diagram.pdf) covers the CLI, environment configuration, Groq and Gemini, the LangGraph agent, the tool wrappers, all three data tools, and the persistent Neo4j Compose service.
 
 The [internal LangGraph diagram](Agent/graph_structure.mmd) is generated from the compiled graph. It shows only the `llm`, `tools`, and `limit_final` nodes and their routing. It does not show the CLI, provider clients, Python tool implementations, or external database services. The full architecture describes how those pieces connect around the graph; the internal diagram describes the graph's state transitions.
 
@@ -38,7 +38,7 @@ Diabetes/
 ├── main.py                              # Terminal CLI chat interface (Member 6)
 ├── requirements.txt                     # Unified project dependencies
 ├── .env.example                         # Environment configuration template (Member 6)
-├── architecture_diagram.mmd             # Full system architecture Mermaid source (Member 6)
+├── architecture_diagram.pdf             # Full system architecture diagram (Member 6)
 ├── README.md                            # Project documentation (Member 6)
 ├── Agent/                               # LangGraph agent core & LLM config (Members 4 & 6)
 │   ├── graph.py                         # StateGraph definition, run_agent(), export_graph_structure()
